@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:thaijourney/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:auto_animated/auto_animated.dart';
 import '../../constant/constant.dart';
 import 'value/list_image.dart';

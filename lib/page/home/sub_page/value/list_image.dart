@@ -1,6 +1,6 @@
-class listImage {
+class ListImage {
   final String imagePath;
   final String tag;
 
-  listImage({required this.imagePath, required this.tag});
+  ListImage({required this.imagePath, required this.tag});
 }

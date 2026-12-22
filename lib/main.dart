@@ -1,13 +1,14 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    as localizations;
+import 'package:thaijourney/l10n/app_localizations.dart';
 import 'package:animated_splash_screen/animated_splash_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:provider/provider.dart';
 import 'package:thaijourney/constant/themeprovider.dart';
-import 'package:thaijourney/core/firebase_storage_service.dart';
 import 'constant/constant.dart';
 import 'core/firebase_options.dart';
 import 'page/account/account.dart';
@@ -24,22 +25,18 @@ Future<void> main() async {
 
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 90));
 
-  final FirebaseStorageService storageService = FirebaseStorageService();
-  final String splashImageUrl =
-      await storageService.getImageUrl('others/trip.gif');
-
   runApp(
     ChangeNotifierProvider(
       create: (_) => ThemeProvider(),
-      child: MyApp(splashImageUrl: splashImageUrl),
+      child: const MyApp(
+        splashImageUrl: '',
+      ),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  final String splashImageUrl;
-
-  const MyApp({super.key, required this.splashImageUrl});
+  const MyApp({super.key, required String splashImageUrl});
 
   @override
   Widget build(BuildContext context) {
@@ -57,11 +54,11 @@ class MyApp extends StatelessWidget {
       localizationsDelegates: [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        localizations.GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
       home: AnimatedSplashScreen(
-        splash: Image.network(splashImageUrl),
+        splash: Image.asset('assets/logo/bus-journey.gif'),
         animationDuration: Duration(milliseconds: 3000),
         nextScreen: const Splash(),
         splashIconSize: SizeConfig.height(30),

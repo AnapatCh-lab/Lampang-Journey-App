@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:thaijourney/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:thaijourney/constant/constant.dart';
 import 'package:thaijourney/constant/themeprovider.dart';
@@ -163,7 +163,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                                 : Icons.visibility_off,
                             color: isDarkMode
                                 ? Colors.grey
-                                : Colors.black.withOpacity(0.6),
+                                : Colors.black.withValues(alpha: 0.6),
                           ),
                           onPressed: () {
                             setState(() {
@@ -203,7 +203,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                                 : Icons.visibility_off,
                             color: isDarkMode
                                 ? Colors.grey
-                                : Colors.black.withOpacity(0.6),
+                                : Colors.black.withValues(alpha: 0.6),
                           ),
                           onPressed: () {
                             setState(() {

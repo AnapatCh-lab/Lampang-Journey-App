@@ -1,6 +1,6 @@
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:thaijourney/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:another_carousel_pro/another_carousel_pro.dart';
 import 'package:shimmer/shimmer.dart';
@@ -119,7 +119,7 @@ class _HomeContentState extends State<HomeContent> {
                     images: imageProviders,
                     dotSize: 6,
                     dotColor: Colors.orange,
-                    dotBgColor: Colors.white.withOpacity(0),
+                    dotBgColor: Colors.white.withValues(alpha: 0),
                     indicatorBgPadding: 5.0,
                     noRadiusForIndicator: true,
                     animationDuration: const Duration(milliseconds: 2000),

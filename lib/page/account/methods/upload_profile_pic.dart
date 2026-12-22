@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -13,9 +13,8 @@ class ProfilePictureUploader {
 
   ProfilePictureUploader({required this.context});
   final User? user = FirebaseAuth.instance.currentUser;
-  final DatabaseReference _databaseReference = FirebaseDatabase.instance
-      .refFromURL(
-          'https://thaijourney-4881b-default-rtdb.asia-southeast1.firebasedatabase.app');
+  final DatabaseReference _databaseReference = FirebaseDatabase.instance.refFromURL(
+      'https://thaijourney-4881b-default-rtdb.asia-southeast1.firebasedatabase.app');
 
   final storageRef = FirebaseStorage.instance.ref();
   final ImagePicker picker = ImagePicker();
@@ -108,7 +107,8 @@ class ProfilePictureUploader {
                 ),
                 title: Text('Camera'),
                 onTap: () async {
-                  await ProfilePictureUploader(context: context).uploadFromCamera(context);
+                  await ProfilePictureUploader(context: context)
+                      .uploadFromCamera(context);
                   if (context.mounted) {
                     Navigator.pop(context);
                   }
@@ -121,7 +121,8 @@ class ProfilePictureUploader {
                 ),
                 title: Text('Gallery'),
                 onTap: () async {
-                  await ProfilePictureUploader(context: context).uploadFromGallery(context);
+                  await ProfilePictureUploader(context: context)
+                      .uploadFromGallery(context);
                   if (context.mounted) {
                     Navigator.pop(context);
                   }
@@ -133,7 +134,6 @@ class ProfilePictureUploader {
       },
     );
   }
-
 
   void uploadImage(context) async {
     setLoading(true);
@@ -149,15 +149,14 @@ class ProfilePictureUploader {
       await _databaseReference.child('users/${user?.uid}').update({
         'profilepic': downloadURL,
       });
-          SnackBar(content: Text('Profile picture uploaded and updated successfully!')
-      );
+      SnackBar(
+          content: Text('Profile picture uploaded and updated successfully!'));
 
       if (context.mounted) {
         Navigator.of(context).pop();
       }
     } catch (e) {
-          SnackBar(content: Text('Error uploading profile picture: $e')
-          );
+      SnackBar(content: Text('Error uploading profile picture: $e'));
     } finally {
       setLoading(false);
     }

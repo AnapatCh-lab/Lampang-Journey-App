@@ -1,13 +1,13 @@
 // ignore_for_file: prefer_const_constructors, non_constant_identifier_names
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final ThemeData lightTheme = ThemeData(
   primarySwatch: Colors.orange,
   fontFamily: "ThaiFont",
   scaffoldBackgroundColor: Colors.white,
   appBarTheme: AppBarTheme(
-    color: Colors.white,
+    backgroundColor: Colors.white,
     titleTextStyle: TextStyle(
       color: Colors.black,
     ),
@@ -19,7 +19,7 @@ final ThemeData darkTheme = ThemeData(
   fontFamily: "ThaiFont",
   scaffoldBackgroundColor: Colors.grey[850],
   appBarTheme: AppBarTheme(
-    color: Colors.grey[850],
+    backgroundColor: Colors.grey[850],
     titleTextStyle: TextStyle(
       color: Colors.white,
     ),
@@ -31,7 +31,7 @@ class DropShadow {
   static BoxDecoration boxDecoration =
       BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: [
     BoxShadow(
-      color: Colors.grey.withOpacity(0.5),
+      color: Colors.grey.withValues(alpha: 0.5),
       spreadRadius: 3,
       blurRadius: 5,
       offset: Offset(0, 3),
@@ -42,7 +42,7 @@ class DropShadow {
       shape: BoxShape.circle,
       boxShadow: [
         BoxShadow(
-          color: Colors.grey[850]!.withOpacity(0.5),
+          color: Colors.grey[850]!.withValues(alpha: 0.5),
           spreadRadius: 3,
           blurRadius: 5,
           offset: Offset(0, 3),

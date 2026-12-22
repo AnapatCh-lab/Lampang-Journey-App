@@ -1,0 +1,41 @@
+PODS:
+  - babstrap_settings_screen (0.0.1):
+    - Flutter
+  - Flutter (1.0.0)
+  - image_cropper (0.0.4):
+    - Flutter
+    - TOCropViewController (~> 2.7.4)
+  - location (0.0.1):
+    - Flutter
+  - TOCropViewController (2.7.4)
+
+DEPENDENCIES:
+  - babstrap_settings_screen (from `.symlinks/plugins/babstrap_settings_screen/ios`)
+  - Flutter (from `Flutter`)
+  - image_cropper (from `.symlinks/plugins/image_cropper/ios`)
+  - location (from `.symlinks/plugins/location/ios`)
+
+SPEC REPOS:
+  trunk:
+    - TOCropViewController
+
+EXTERNAL SOURCES:
+  babstrap_settings_screen:
+    :path: ".symlinks/plugins/babstrap_settings_screen/ios"
+  Flutter:
+    :path: Flutter
+  image_cropper:
+    :path: ".symlinks/plugins/image_cropper/ios"
+  location:
+    :path: ".symlinks/plugins/location/ios"
+
+SPEC CHECKSUMS:
+  babstrap_settings_screen: 51c832e89db990fc6e64500db0f0e68bcb84fbca
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  image_cropper: 5f162dcf988100dc1513f9c6b7eb42cd6fbf9156
+  location: 155caecf9da4f280ab5fe4a55f94ceccfab838f8
+  TOCropViewController: 80b8985ad794298fb69d3341de183f33d1853654
+
+PODFILE CHECKSUM: 3ba3a73b1b12adcf321a227a745625fe0888cc82
+
+COCOAPODS: 1.17.0

@@ -1,8 +1,8 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:thaijourney/l10n/app_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:babstrap_settings_screen/babstrap_settings_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:thaijourney/constant/constant.dart';
@@ -70,7 +70,7 @@ class _AccountPageState extends State<AccountPage> {
                         value ? const Locale('th') : const Locale('en'),
                       );
                     },
-                    activeColor: Colors.orange,
+                    activeThumbColor: Colors.orange,
                   ),
                   Text('TH',
                       style: TextStyle(

@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:thaijourney/page/login_signup/login_signup.dart';
 import 'package:thaijourney/util/transition_route.dart';
 
@@ -40,7 +40,6 @@ class FirestoreService {
             SlideRoute(page: LoginSignUpPage()),
           );
         }
-        
       }
     } on FirebaseAuthException catch (e) {
       // Handle Firebase Authentication errors
@@ -49,7 +48,6 @@ class FirestoreService {
           SnackBar(content: Text(e.message ?? 'Registration failed')),
         );
       }
-      
     } catch (e) {
       // Handle other errors
       if (context.mounted) {
@@ -57,7 +55,6 @@ class FirestoreService {
           SnackBar(content: Text('An error occurred, please try again later.')),
         );
       }
-      
     }
   }
 }

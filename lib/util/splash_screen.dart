@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:thaijourney/core/firebase_storage_service.dart';
 import '../page/home/home.dart';
@@ -11,7 +11,7 @@ class Splash extends StatefulWidget {
   const Splash({super.key});
 
   @override
-  _SplashState createState() => _SplashState();
+  State<Splash> createState() => _SplashState();
 }
 
 class _SplashState extends State<Splash> {
@@ -25,6 +25,9 @@ class _SplashState extends State<Splash> {
     await Future.delayed(
         const Duration(milliseconds: 1500)); // Delay for splash screen
     User? user = FirebaseAuth.instance.currentUser;
+
+    if (!mounted) return; // Check if the widget is still mounted
+
     if (user == null) {
       // Navigate to FirstUse screen if not logged in
       Navigator.pushReplacement(

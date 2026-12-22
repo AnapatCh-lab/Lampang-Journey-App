@@ -1,6 +1,6 @@
 import 'dart:ui';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:thaijourney/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:thaijourney/constant/constant.dart';
 import 'package:thaijourney/constant/themeprovider.dart';
@@ -9,8 +9,8 @@ import 'package:thaijourney/page/home/sub_page/value/place_widget.dart';
 
 // ignore: must_be_immutable
 class PlacePage extends StatelessWidget {
-  List<listImage> pictureList = [
-    listImage(imagePath: 'imagePath', tag: 'tag'),
+  List<ListImage> pictureList = [
+    ListImage(imagePath: 'imagePath', tag: 'tag'),
   ];
 
   PlacePage({super.key});

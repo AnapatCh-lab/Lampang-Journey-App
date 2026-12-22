@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:thaijourney/constant/constant.dart';
 
@@ -27,7 +27,7 @@ CalendarStyle getCalendarStyle(bool isDarkMode) {
     ),
     todayDecoration: BoxDecoration(
       shape: BoxShape.circle,
-      color: Colors.red.withOpacity(0.6),
+      color: Colors.red.withValues(alpha: 0.6),
     ),
     todayTextStyle: TextStyle(
       color: Colors.white,

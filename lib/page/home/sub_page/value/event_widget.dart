@@ -2,7 +2,7 @@
 
 // ignore_for_file: use_key_in_widget_constructors
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:thaijourney/constant/constant.dart';
 import 'package:thaijourney/constant/themeprovider.dart';
@@ -38,7 +38,7 @@ class EventListWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.5),
+            color: Colors.grey.withValues(alpha: 0.5),
             spreadRadius: isDarkMode ? 2 : 5,
             blurRadius: isDarkMode ? 1 : 7,
             offset: isDarkMode ? const Offset(0, 0) : const Offset(0, 3),

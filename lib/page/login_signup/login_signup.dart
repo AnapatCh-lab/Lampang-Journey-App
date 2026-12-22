@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:thaijourney/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:thaijourney/constant/constant.dart';
 import 'package:thaijourney/constant/themeprovider.dart';
@@ -23,12 +23,13 @@ class _LoginSignUpPageState extends State<LoginSignUpPage> {
   final _formKey = GlobalKey<FormState>();
   bool _isPasswordVisible = false;
 
-  Future<void> _loginUser(
-      String email, String password, BuildContext context) async {
+  Future<void> _loginUser(String email, String password) async {
     try {
       // Firebase Authentication method to sign in with email and password
-      UserCredential userCredential = await FirebaseAuth.instance
+      await FirebaseAuth.instance
           .signInWithEmailAndPassword(email: email, password: password);
+
+      if (!mounted) return;
 
       // Navigate to home page on successful login
       Navigator.pushReplacement(
@@ -36,6 +37,8 @@ class _LoginSignUpPageState extends State<LoginSignUpPage> {
         SlideRoute(page: const MyHome()),
       );
     } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+
       // Handle Firebase Authentication errors
       if (e.code == 'user-not-found') {
         _showErrorMessage(context, 'No user found for that email.');
@@ -45,6 +48,8 @@ class _LoginSignUpPageState extends State<LoginSignUpPage> {
         _showErrorMessage(context, 'Login failed: ${e.message}');
       }
     } catch (e) {
+      if (!mounted) return;
+
       // Handle other errors
       _showErrorMessage(context, 'Login failed: $e');
     }
@@ -96,8 +101,8 @@ class _LoginSignUpPageState extends State<LoginSignUpPage> {
                     labelText: AppLocalizations.of(context)!.email,
                     labelStyle: TextStyle(
                         color: isDarkMode
-                            ? Colors.white.withOpacity(0.5)
-                            : Colors.black.withOpacity(0.5)),
+                            ? Colors.white.withValues(alpha: 0.5)
+                            : Colors.black.withValues(alpha: 0.5)),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -128,8 +133,8 @@ class _LoginSignUpPageState extends State<LoginSignUpPage> {
                     labelText: AppLocalizations.of(context)!.password,
                     labelStyle: TextStyle(
                         color: isDarkMode
-                            ? Colors.white.withOpacity(0.5)
-                            : Colors.black.withOpacity(0.5)),
+                            ? Colors.white.withValues(alpha: 0.5)
+                            : Colors.black.withValues(alpha: 0.5)),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -142,7 +147,7 @@ class _LoginSignUpPageState extends State<LoginSignUpPage> {
                             : Icons.visibility_off,
                         color: isDarkMode
                             ? Colors.grey
-                            : Colors.black.withOpacity(0.6),
+                            : Colors.black.withValues(alpha: 0.6),
                       ),
                       onPressed: () {
                         setState(() {
@@ -201,8 +206,7 @@ class _LoginSignUpPageState extends State<LoginSignUpPage> {
                         final password = _passwordController.text
                             .trim(); // Retrieve password
 
-                        await _loginUser(email, password,
-                            context); // Use email and password for login
+                        await _loginUser(email, password);
                       }
                     },
                     style: ElevatedButton.styleFrom(
@@ -228,7 +232,7 @@ class _LoginSignUpPageState extends State<LoginSignUpPage> {
                       child: Divider(
                         color: isDarkMode
                             ? Colors.grey
-                            : Colors.black.withOpacity(0.5),
+                            : Colors.black.withValues(alpha: 0.5),
                         thickness: 0.5,
                         endIndent: 10,
                       ),
@@ -244,7 +248,7 @@ class _LoginSignUpPageState extends State<LoginSignUpPage> {
                       child: Divider(
                         color: isDarkMode
                             ? Colors.grey
-                            : Colors.black.withOpacity(0.5),
+                            : Colors.black.withValues(alpha: 0.5),
                         thickness: 0.5,
                         indent: 10,
                       ),
@@ -273,8 +277,8 @@ class _LoginSignUpPageState extends State<LoginSignUpPage> {
                             vertical: SizeConfig.height(1)),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
-                          side:
-                              BorderSide(color: Colors.black.withOpacity(0.5)),
+                          side: BorderSide(
+                              color: Colors.black.withValues(alpha: 0.5)),
                         ),
                         textStyle: TextStyle(
                           fontSize: SizeConfig.height(2),

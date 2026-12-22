@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:thaijourney/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:thaijourney/constant/themeprovider.dart';
@@ -10,7 +10,8 @@ class BottomBar extends StatelessWidget {
   final int selectedIndex;
   final Function(int) onTabChange;
 
-  const BottomBar({super.key, required this.selectedIndex, required this.onTabChange});
+  const BottomBar(
+      {super.key, required this.selectedIndex, required this.onTabChange});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +23,9 @@ class BottomBar extends StatelessWidget {
           color: isDarkMode ? Colors.grey[850] : Colors.white,
           boxShadow: [
             BoxShadow(
-              color: isDarkMode ? Colors.black54 : Colors.grey.withOpacity(0.5),
+              color: isDarkMode
+                  ? Colors.black54
+                  : Colors.grey.withValues(alpha: 0.5),
               spreadRadius: 5,
               blurRadius: 7,
               offset: const Offset(0, 3),

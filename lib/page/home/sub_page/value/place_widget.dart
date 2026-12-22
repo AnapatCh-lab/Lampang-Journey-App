@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:thaijourney/constant/constant.dart';
 import 'package:thaijourney/constant/themeprovider.dart';
@@ -11,7 +11,8 @@ class PlaceWidget extends StatelessWidget {
   final String description;
   final double rating;
 
-  const PlaceWidget({super.key, 
+  const PlaceWidget({
+    super.key,
     required this.imagePath,
     required this.name,
     required this.description,
