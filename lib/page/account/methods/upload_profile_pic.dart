@@ -3,7 +3,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:thaijourney/core/sessions_listener.dart';
@@ -34,25 +33,9 @@ class ProfilePictureUploader {
 
     if (pickedFile != null) {
       try {
-        CroppedFile? croppedFile = await ImageCropper().cropImage(
-          sourcePath: pickedFile.path,
-          aspectRatio: CropAspectRatio(ratioX: 1, ratioY: 1),
-          compressQuality: 90,
-          compressFormat: ImageCompressFormat.jpg,
-          uiSettings: [
-            AndroidUiSettings(
-              toolbarTitle: 'Crop Image',
-              toolbarColor: Colors.orange,
-              toolbarWidgetColor: Colors.white,
-              lockAspectRatio: true,
-            ),
-          ],
-        );
-        if (croppedFile != null) {
-          _image = XFile(croppedFile.path);
-          if (context.mounted) {
-            uploadImage(context);
-          }
+        _image = pickedFile;
+        if (context.mounted) {
+          uploadImage(context);
         }
       } catch (e) {
         ('$e');
@@ -66,26 +49,9 @@ class ProfilePictureUploader {
     if (pickedFile != null) {
       try {
         // Crop the image
-        CroppedFile? croppedFile = await ImageCropper().cropImage(
-          sourcePath: pickedFile.path,
-          aspectRatio: CropAspectRatio(ratioX: 1, ratioY: 1),
-          compressQuality: 90,
-          compressFormat: ImageCompressFormat.jpg,
-          uiSettings: [
-            AndroidUiSettings(
-              toolbarTitle: 'Cropper',
-              toolbarColor: Colors.orange,
-              toolbarWidgetColor: Colors.white,
-              lockAspectRatio: true,
-            ),
-          ],
-        );
-
-        if (croppedFile != null) {
-          _image = XFile(croppedFile.path);
-          if (context.mounted) {
-            uploadImage(context);
-          }
+        _image = pickedFile;
+        if (context.mounted) {
+          uploadImage(context);
         }
       } catch (e) {
         ('$e');

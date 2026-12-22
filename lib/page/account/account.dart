@@ -3,7 +3,6 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:thaijourney/l10n/app_localizations.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:babstrap_settings_screen/babstrap_settings_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:thaijourney/constant/constant.dart';
 import 'package:thaijourney/constant/themeprovider.dart';
@@ -93,36 +92,26 @@ class _AccountPageState extends State<AccountPage> {
               StreamBuilder<DatabaseEvent>(
                   stream: _userStream,
                   builder: (context, snapshot) {
-                    return BigUserCard(
-                      backgroundColor: Colors.orange,
-                      userName: "Sun Mei",
-                      userMoreInfo: const Text(
-                        "sunmei_987@gmail.com",
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontFamily: "ThaiFont",
+                    return Card(
+                      color: Colors.orange,
+                      child: ListTile(
+                        leading: const CircleAvatar(
+                          backgroundImage: AssetImage('assets/profilpic.jpg'),
                         ),
-                      ),
-                      userProfilePic: const AssetImage("assets/profilpic.jpg"),
-                      cardActionWidget: SettingsItem(
-                        icons: Icons.nordic_walking_rounded,
-                        title: 'The Adventure',
+                        title: const Text('Sun Mei'),
+                        subtitle: const Text('sunmei_987@gmail.com'),
+                        trailing: const Icon(Icons.nordic_walking_rounded),
                       ),
                     );
                   }),
-              SettingsGroup(
-                items: [
-                  SettingsItem(
+              _SettingsGroup(
+                children: [
+                  _SettingsItem(
                     onTap: () {
                       Navigator.push(
                           context, SlideRoute(page: AppearancePage()));
                     },
                     icons: CupertinoIcons.pencil_outline,
-                    iconStyle: IconStyle(
-                      iconsColor: Colors.white,
-                      withBackground: true,
-                      backgroundColor: Colors.blue,
-                    ),
                     title: AppLocalizations.of(context)!.appearance,
                     titleMaxLine: 1,
                     subtitleMaxLine: 1,
@@ -132,16 +121,11 @@ class _AccountPageState extends State<AccountPage> {
                       fontSize: SizeConfig.height(2.2),
                     ),
                   ),
-                  SettingsItem(
+                  _SettingsItem(
                     onTap: () {
                       Navigator.push(context, SlideRoute(page: PrivacyPage()));
                     },
                     icons: Icons.fingerprint,
-                    iconStyle: IconStyle(
-                      iconsColor: Colors.white,
-                      withBackground: true,
-                      backgroundColor: Colors.red,
-                    ),
                     title: AppLocalizations.of(context)!.privacy,
                     subtitleMaxLine: 1,
                     titleStyle: TextStyle(
@@ -150,14 +134,9 @@ class _AccountPageState extends State<AccountPage> {
                       fontSize: SizeConfig.height(2.2),
                     ),
                   ),
-                  SettingsItem(
+                  _SettingsItem(
                     onTap: () {},
                     icons: Icons.dark_mode_rounded,
-                    iconStyle: IconStyle(
-                      iconsColor: Colors.white,
-                      withBackground: true,
-                      backgroundColor: Colors.blue[900]!,
-                    ),
                     title: AppLocalizations.of(context)!.darkMode,
                     titleStyle: TextStyle(
                       letterSpacing: 0,
@@ -173,14 +152,11 @@ class _AccountPageState extends State<AccountPage> {
                   ),
                 ],
               ),
-              SettingsGroup(
-                items: [
-                  SettingsItem(
+              _SettingsGroup(
+                children: [
+                  _SettingsItem(
                     onTap: () {},
                     icons: Icons.info_rounded,
-                    iconStyle: IconStyle(
-                      backgroundColor: Colors.purple,
-                    ),
                     title: AppLocalizations.of(context)!.about,
                     subtitle: AppLocalizations.of(context)!.des_about,
                     titleStyle: TextStyle(
@@ -192,15 +168,15 @@ class _AccountPageState extends State<AccountPage> {
                 ],
               ),
               // You can add a settings title
-              SettingsGroup(
-                settingsGroupTitleStyle: TextStyle(
+              _SettingsGroup(
+                title: AppLocalizations.of(context)!.account,
+                titleStyle: TextStyle(
                   color: isDarkMode ? Colors.white : Colors.black,
                   fontSize: SizeConfig.height(2.2),
                   fontWeight: FontWeight.bold,
                 ),
-                settingsGroupTitle: AppLocalizations.of(context)!.account,
-                items: [
-                  SettingsItem(
+                children: [
+                  _SettingsItem(
                     onTap: () =>
                         _logoutSession.showSignOutConfirmationDialog(context),
                     icons: Icons.exit_to_app_rounded,
@@ -211,7 +187,7 @@ class _AccountPageState extends State<AccountPage> {
                       fontSize: SizeConfig.height(2.2),
                     ),
                   ),
-                  SettingsItem(
+                  _SettingsItem(
                     onTap: () {},
                     icons: CupertinoIcons.delete_solid,
                     title: AppLocalizations.of(context)!.deleteAccount,
@@ -230,4 +206,53 @@ class _AccountPageState extends State<AccountPage> {
       ),
     );
   }
+}
+
+class _SettingsGroup extends StatelessWidget {
+  final String? title;
+  final TextStyle? titleStyle;
+  final List<Widget> children;
+
+  const _SettingsGroup({this.title, this.titleStyle, required this.children});
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (title != null) Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+            child: Text(title!, style: titleStyle),
+          ),
+          Card(child: Column(children: children)),
+        ],
+      );
+}
+
+class _SettingsItem extends StatelessWidget {
+  final VoidCallback? onTap;
+  final IconData icons;
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+  final TextStyle? titleStyle;
+
+  const _SettingsItem({
+    this.onTap,
+    required this.icons,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+    this.titleStyle,
+    int? titleMaxLine,
+    int? subtitleMaxLine,
+  });
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+        leading: Icon(icons),
+        title: Text(title, style: titleStyle),
+        subtitle: subtitle == null ? null : Text(subtitle!),
+        trailing: trailing,
+        onTap: onTap,
+      );
 }

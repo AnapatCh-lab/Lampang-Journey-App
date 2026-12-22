@@ -37,7 +37,6 @@ dependencies:
   smooth_page_indicator: ^1.2.0
   animated_splash_screen: ^1.3.0
   auto_animated: ^3.2.0
-  babstrap_settings_screen: ^0.1.6
   provider: ^6.1.2
   table_calendar: ^3.1.2
   intl: any
@@ -53,7 +52,6 @@ dependencies:
   cloud_firestore: ^5.1.0
   flutter_polyline_points: ^2.1.0
   google_maps_flutter: ^2.7.0
-  location: ^7.0.0
   geolocator: ^12.0.0
   google_nav_bar: ^5.0.6
   another_carousel_pro: ^1.0.2
@@ -62,7 +60,6 @@ dependencies:
   shimmer: ^3.0.0
   cached_network_image: ^3.4.0
   page_transition: ^2.1.0
-  image_cropper: ^8.0.2
   image_picker: ^1.1.2
   firebase_database: ^11.1.0
   expandable_text: ^2.3.0

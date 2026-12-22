@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     as localizations;
 import 'package:thaijourney/l10n/app_localizations.dart';
@@ -19,11 +20,26 @@ import 'page/suggest/suggest.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (error) {
+    // Keep the Flutter UI available when Firebase configuration is missing.
+    debugPrint('Firebase initialization failed: $error');
+  }
 
-  await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 90));
+  try {
+    await FastCachedImageConfig.init(
+      clearCacheAfter: const Duration(days: 90),
+    );
+  } catch (error) {
+    debugPrint('Image cache initialization failed: $error');
+  }
+
+  await SystemChrome.setPreferredOrientations(const [
+    DeviceOrientation.portraitUp,
+  ]);
 
   runApp(
     ChangeNotifierProvider(
