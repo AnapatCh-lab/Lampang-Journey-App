@@ -28,15 +28,13 @@ Future<void> main() async {
   runApp(
     ChangeNotifierProvider(
       create: (_) => ThemeProvider(),
-      child: const MyApp(
-        splashImageUrl: '',
-      ),
+      child: const MyApp(),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key, required String splashImageUrl});
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {

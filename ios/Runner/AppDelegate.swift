@@ -13,3 +13,6 @@ import GoogleMaps
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }
+
+// The current iOS SDK requires scene-based lifecycle support.
+class SceneDelegate: FlutterSceneDelegate {}
